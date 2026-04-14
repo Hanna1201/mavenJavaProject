@@ -13,6 +13,18 @@ public class Task extends Issue {
         this.component = component;
     }
 
+    public int getEstimateHours() {
+        return estimateHours;
+    }
+
+    public String getDeadline() {
+        return deadline;
+    }
+
+    public String getComponent() {
+        return component;
+    }
+
     public String messageTask() {
         return String.format("TASK/%s/%s/%d/%s/%d/%s/%s",
                 title, description, priority, status, estimateHours, deadline, component);
