@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Negative suite">
+    <test name="Negative tests">
+        <groups>
+            <run>
+                <include name="negative"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="StatusTaskTest"/>
+            <class name="SeverityTaskTest"/>
+            <class name="CreateBugTest"/>
+            <class name="CreateStoryTest"/>
+            <class name="CreateTaskTest"/>
+        </classes>
+    </test>
+</suite>

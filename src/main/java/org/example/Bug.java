@@ -16,6 +16,22 @@ public class Bug extends Issue {
         this.expectedResult = expectedResult;
     }
 
+    public Severity getSeverity() {
+        return severity;
+    }
+
+    public String getStepsToReproduce() {
+        return stepsToReproduce;
+    }
+
+    public String getActualResult() {
+        return actualResult;
+    }
+
+    public String getExpectedResult() {
+        return expectedResult;
+    }
+
     public String messageBug() {
         return String.format("BUG/%s/%s/%d/%s/%s/%s/%s/%s",
                 title, description, priority, status, severity, stepsToReproduce, actualResult, expectedResult);

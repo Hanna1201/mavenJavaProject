@@ -7,6 +7,9 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import static org.example.Severity.*;
+import static org.example.Status.*;
+
 public class TaskTracker {
     private static final String FILE_NAME = "issues.txt";
 
@@ -77,10 +80,10 @@ public class TaskTracker {
         scanner.nextLine();
 
         return switch (status) {
-            case 1 -> Status.TO_DO;
-            case 2 -> Status.IN_PROGRESS;
-            case 3 -> Status.DONE;
-            default -> Status.TO_DO;
+            case 1 -> TO_DO;
+            case 2 -> IN_PROGRESS;
+            case 3 -> DONE;
+            default -> TO_DO;
         };
     }
 
@@ -108,11 +111,11 @@ public class TaskTracker {
         scanner.nextLine();
 
         return switch (severity) {
-            case 1 -> Severity.BLOCKER;
-            case 2 -> Severity.MAJOR;
-            case 3 -> Severity.MEDIUM;
-            case 4 -> Severity.MINOR;
-            default -> Severity.MEDIUM;
+            case 1 -> BLOCKER;
+            case 2 -> MAJOR;
+            case 3 -> MEDIUM;
+            case 4 -> MINOR;
+            default -> MEDIUM;
         };
     }
 
@@ -160,7 +163,7 @@ public class TaskTracker {
             String line = scanner.nextLine();
 
             String[] substring = line.split("/");
-            String type = substring[0];
+            Type type = Type.valueOf(substring[0]);
             String title = substring[1];
             String description = substring[2];
             int priority = Integer.parseInt(substring[3]);
@@ -169,18 +172,18 @@ public class TaskTracker {
             Issue issue = null;
 
             switch (type) {
-                case "BUG":
+                case BUG:
                     Severity severity = Severity.valueOf(substring[5]);
                     issue = new Bug(title, description, priority, status,
                             severity, substring[6], substring[7], substring[8]);
                     break;
 
-                case "STORY":
+                case STORY:
                     issue = new Story(title, description, priority, status,
                             substring[5], Integer.parseInt(substring[6]));
                     break;
 
-                case "TASK":
+                case TASK:
                     issue = new Task(title, description, priority, status,
                             Integer.parseInt(substring[5]), substring[6], substring[7]);
                     break;

@@ -13,6 +13,22 @@ public abstract class Issue {
         this.status = status;
     }
 
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public Status getStatus() {
+        return status;
+    }
+
+    public int getPriority() {
+        return priority;
+    }
+
     public abstract String getDataForFW();
 
     public abstract void printInfoTask();

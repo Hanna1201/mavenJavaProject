@@ -11,6 +11,14 @@ public class Story extends Issue {
         this.storyPoints = storyPoints;
     }
 
+    public String getAcceptanceCriteria() {
+        return acceptanceCriteria;
+    }
+
+    public int getStoryPoints() {
+        return storyPoints;
+    }
+
     public String messageStory() {
         return String.format("STORY/%s/%s/%d/%s/%s/%d",
                 title, description, priority, status, acceptanceCriteria, storyPoints);
@@ -26,4 +34,3 @@ public class Story extends Issue {
         return messageStory();
     }
 }
-
